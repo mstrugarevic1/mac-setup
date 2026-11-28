@@ -26,7 +26,7 @@ My personal macOS bootstrap script for setting up an Apple Silicon DevOps workst
 | `dotfiles/zsh/zshrc`, `zprofile` | `~/.zshrc`, `~/.zprofile` (`aliases.zsh` and `functions.zsh` are sourced from the repository) |
 | `dotfiles/git/config`, `ignore` | `~/.config/git/` |
 | `dotfiles/tmux/tmux.conf` | `~/.config/tmux/tmux.conf` |
-| `dotfiles/kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
+| `dotfiles/ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
 | `dotfiles/helix/config.toml` | `~/.config/helix/config.toml` |
 | `dotfiles/vim/` | `~/.vimrc`, `~/.vim/colors/` |
 | `dotfiles/ssh/config` | `~/.ssh/config` |

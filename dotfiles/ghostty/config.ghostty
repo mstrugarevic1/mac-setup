@@ -1,0 +1,70 @@
+# Ghostty configuration, linked to ~/.config/ghostty/config.ghostty.
+# Reload without restarting: Cmd+Shift+,
+# Ghostty's macOS defaults already cover the usual shortcuts: Cmd+T/N/W,
+# Cmd+D and Cmd+Shift+D splits, Cmd+1..9, Cmd+F, Cmd+K, Cmd+Plus/Minus/0.
+
+# ---------- Theme ----------
+theme = Cobalt2
+window-colorspace = display-p3
+
+# ---------- Font ----------
+# JetBrains Mono is installed by Brewfile; ligatures stay disabled.
+font-family = JetBrains Mono
+font-size = 14
+adjust-cell-height = 10%
+font-feature = -calt
+font-feature = -liga
+font-feature = -dlig
+
+# ---------- Cursor: steady block ----------
+cursor-style = block
+cursor-style-blink = false
+
+# Shell integration otherwise switches to a bar cursor at the prompt; no-cursor prevents that.
+# ssh-env and ssh-terminfo avoid "unknown terminal type" errors on SSH hosts.
+# sudo keeps Ghostty's terminfo under sudo (vim, htop, k9s).
+shell-integration = detect
+shell-integration-features = no-cursor,sudo,title,ssh-env,ssh-terminfo
+
+# ---------- Window ----------
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+window-save-state = always
+background-opacity = 0.95
+background-blur = true
+unfocused-split-opacity = 0.85
+
+# ---------- macOS ----------
+macos-titlebar-style = tabs
+macos-icon = blueprint
+# Left Option acts as Alt (Alt+B / Alt+F in the shell, tmux, vim).
+# Right Option still types special characters ([ ] { } @ | on the Serbian layout).
+macos-option-as-alt = left
+
+# ---------- Mouse and clipboard ----------
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+clipboard-paste-protection = true
+
+# ---------- Scrollback (long kubectl logs and CI output) ----------
+# 100 MB per tab or split, allocated only as it fills.
+scrollback-limit = 100000000
+
+# ---------- Notifications ----------
+# Notify only when Ghostty is unfocused and a command took at least 10 seconds.
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 10s
+
+# ---------- Quick terminal (drop-down) ----------
+# Global shortcuts need System Settings -> Privacy & Security -> Accessibility -> Ghostty.
+keybind = global:cmd+backquote=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-animation-duration = 0.15
+
+# ---------- Keybinds ----------
+# Write the whole scrollback to a file and open it in the default editor (for logs).
+keybind = cmd+shift+s=write_scrollback_file:open
+
+# Machine-specific settings; the ? makes a missing file not an error.
+config-file = ?local

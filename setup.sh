@@ -117,7 +117,7 @@ printf '✅ Oh My Zsh\n'
 printf '➡️ Dotfiles\n'
 # Earlier versions linked these into the home directory; their configs now live
 # under ~/.config or are loaded directly from the repository by zshrc.
-for old_link in .aliases.zsh .functions.zsh .gitignore_global .gitconfig .tmux.conf; do
+for old_link in .aliases.zsh .functions.zsh .gitignore_global .gitconfig .tmux.conf .config/kitty/kitty.conf; do
     remove_old_link "$HOME/$old_link"
 done
 unset old_link
@@ -126,7 +126,7 @@ link_file "$REPO_DIR/dotfiles/vim/vimrc" "$HOME/.vimrc"
 link_file "$REPO_DIR/dotfiles/vim/colors/workstation.vim" "$HOME/.vim/colors/workstation.vim"
 link_file "$REPO_DIR/dotfiles/helix/config.toml" "$HOME/.config/helix/config.toml"
 link_file "$REPO_DIR/dotfiles/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
-link_file "$REPO_DIR/dotfiles/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+link_file "$REPO_DIR/dotfiles/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
 link_file "$REPO_DIR/dotfiles/git/ignore" "$HOME/.config/git/ignore"
 mkdir -p "$HOME/.ssh"
 chmod 700 "$HOME/.ssh"
@@ -146,7 +146,7 @@ create_local_file "$REPO_DIR/local/zshrc.local.example" "$HOME/.zshrc.local"
 create_local_file "$REPO_DIR/local/ssh_config.local.example" "$HOME/.ssh/config.local"
 create_local_file "$REPO_DIR/local/vimrc.local.example" "$HOME/.vimrc.local"
 create_local_file "$REPO_DIR/local/tmux.conf.local.example" "$HOME/.tmux.conf.local"
-create_local_file "$REPO_DIR/local/kitty.local.conf.example" "$HOME/.config/kitty/local.conf"
+create_local_file "$REPO_DIR/local/ghostty.local.example" "$HOME/.config/ghostty/local"
 printf '✅ Dotfiles\n'
 
 printf '➡️ Git\n'

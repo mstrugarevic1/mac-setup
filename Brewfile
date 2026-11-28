@@ -88,7 +88,7 @@ brew "redis"
 cask "codex"
 cask "dbeaver-community"
 cask "elasticvue"
-cask "kitty"
+cask "ghostty"
 cask "rancher"
 cask "vscodium"
 
