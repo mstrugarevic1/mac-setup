@@ -34,6 +34,43 @@ My personal macOS bootstrap script for setting up an Apple Silicon DevOps workst
 
 Machine-specific overrides are created once from `local/*.example` and never tracked.
 
+## Shell configuration
+
+| What | File |
+| --- | --- |
+| Aliases | `dotfiles/zsh/aliases.zsh` |
+| Functions | `dotfiles/zsh/functions.zsh` |
+| Environment, PATH, plugins, prompt | `dotfiles/zsh/zshrc` |
+| Homebrew and login-shell PATH | `dotfiles/zsh/zprofile` |
+| Machine-specific values and secrets | `~/.zshrc.local` (not tracked) |
+
+`~/.zshrc` is a link into the repository, so edits to these files apply without rerunning `setup.sh`. Load them in the current terminal with:
+
+```bash
+sz          # alias for: exec zsh
+```
+
+`exec zsh` replaces the running shell with a new one. It is preferred over `source ~/.zshrc`, which runs Oh My Zsh initialization a second time in the same shell. Changes to `zprofile` need a new terminal tab or `exec zsh -l`.
+
+## Updating
+
+Pull changes and rerun the script. It is safe to rerun: existing links are kept, new ones are added, and old links from earlier layouts are removed.
+
+```bash
+cd ~/.mac-setup
+git pull --ff-only
+./setup.sh
+```
+
+`setup.sh` installs new `Brewfile` entries but does not upgrade installed ones. Upgrade packages and Oh My Zsh separately:
+
+```bash
+brew update && brew upgrade
+omz update
+```
+
+`setup.sh` does not remove packages dropped from `Brewfile`; uninstall them with `brew uninstall`, for example `brew uninstall --cask kitty`. Avoid `brew bundle cleanup` unless everything installed is listed in `Brewfile`: it uninstalls every package that is not.
+
 ## Requirements
 
 This project targets macOS 26 (Tahoe) on Apple Silicon. The Touch ID step is skipped automatically on older macOS versions that do not provide the required PAM template.
