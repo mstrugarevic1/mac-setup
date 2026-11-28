@@ -140,6 +140,7 @@ cask "terraform-linters/tap/tflint", trusted: true
 
 # Fonts.
 cask "font-jetbrains-mono"
+cask "font-meslo-lg-nerd-font"
 
 # kubectl plugins installed through krew.
 krew "rabbitmq"

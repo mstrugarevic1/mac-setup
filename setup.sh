@@ -215,6 +215,9 @@ printf '➡️ macOS preferences\n'
 printf '✅ macOS preferences\n'
 
 printf '➡️ Homebrew packages and applications\n'
+# krew entries in Brewfile need krew installed and its plugin index initialized.
+brew list krew >/dev/null 2>&1 || brew install krew
+kubectl-krew update
 brew bundle --no-upgrade --file "$REPO_DIR/Brewfile"
 printf '✅ Homebrew packages and applications\n'
 

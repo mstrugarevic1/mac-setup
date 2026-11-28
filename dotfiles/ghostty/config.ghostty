@@ -8,8 +8,8 @@ theme = Cobalt2
 window-colorspace = display-p3
 
 # ---------- Font ----------
-# JetBrains Mono is installed by Brewfile; ligatures stay disabled.
-font-family = JetBrains Mono
+# MesloLGS Nerd Font is installed by Brewfile; ligatures stay disabled.
+font-family = MesloLGS Nerd Font Mono
 font-size = 14
 adjust-cell-height = 10%
 font-feature = -calt
