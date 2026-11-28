@@ -5,6 +5,10 @@ brew "git"
 brew "git-delta"
 brew "lazygit"
 
+# Jira and Atlassian command-line clients.
+brew "atlassian/acli/acli", trusted: true
+brew "jira-cli"
+
 # Data, download, and inspection utilities.
 brew "jq"
 brew "watch"
@@ -36,21 +40,26 @@ brew "yaml-language-server"
 
 # Kubernetes and GitOps tools.
 brew "argocd"
+brew "clowdhaus/taps/eksup", trusted: true
 brew "dive"
 brew "eksctl"
-brew "fluxcd/tap/flux"
+brew "fluxcd/tap/flux", trusted: true
+brew "guessi/tap/eks-ami-finder", trusted: true
 brew "helm"
 brew "helmfile"
 brew "istioctl"
 brew "k9s"
 brew "kind"
 brew "krew"
+brew "ktop"
 brew "kubecolor"
 brew "kubeconform"
 brew "kubectl"
+# kubectx also installs kubectl-ctx and kubectl-ns, so `kubectl ctx` and `kubectl ns` work.
 brew "kubectx"
 brew "kubent"
 brew "kustomize"
+brew "pluto"
 brew "popeye"
 brew "stern"
 
