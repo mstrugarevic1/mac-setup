@@ -17,6 +17,23 @@ My personal macOS bootstrap script for setting up an Apple Silicon DevOps workst
 - Downloads `ai-safe.sh` from a pinned commit and verifies its SHA-256 checksum.
 - Installs VSCodium extensions.
 
+## Layout
+
+`dotfiles/` holds one folder per tool. `setup.sh` links each file to the path the tool reads:
+
+| Repository | Home |
+| --- | --- |
+| `dotfiles/zsh/zshrc`, `zprofile` | `~/.zshrc`, `~/.zprofile` (`aliases.zsh` and `functions.zsh` are sourced from the repository) |
+| `dotfiles/git/config`, `ignore` | `~/.config/git/` |
+| `dotfiles/tmux/tmux.conf` | `~/.config/tmux/tmux.conf` |
+| `dotfiles/kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
+| `dotfiles/helix/config.toml` | `~/.config/helix/config.toml` |
+| `dotfiles/vim/` | `~/.vimrc`, `~/.vim/colors/` |
+| `dotfiles/ssh/config` | `~/.ssh/config` |
+| `bin/*.sh` | `~/.local/bin/` (without `.sh`) |
+
+Machine-specific overrides are created once from `local/*.example` and never tracked.
+
 ## Requirements
 
 This project targets macOS 26 (Tahoe) on Apple Silicon. The Touch ID step is skipped automatically on older macOS versions that do not provide the required PAM template.
