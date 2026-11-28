@@ -8,6 +8,8 @@ export VISUAL=vim
 typeset -U path PATH
 path=("$HOME/.local/bin" $path)
 [[ -d "$HOME/.rd/bin" ]] && path=("$HOME/.rd/bin" $path)
+# kubectl plugins installed by krew.
+[[ -d "$HOME/.krew/bin" ]] && path+=("$HOME/.krew/bin")
 
 
 # ── History ────────────────────────────────────────────────────
@@ -67,6 +69,10 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 # direnv loads per-directory .envrc files; fzf adds Ctrl-R history and Ctrl-T file search.
 command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+# atuin replaces fzf's Ctrl-R with searchable history; the Up arrow keeps normal history.
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh --disable-up-arrow)"
+# mise switches tool versions per project from mise.toml or .tool-versions.
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
 
 
 # ── Additional configuration ─────────────────────────────────────

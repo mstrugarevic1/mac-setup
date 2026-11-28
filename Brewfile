@@ -16,6 +16,7 @@ brew "wget"
 brew "yq"
 
 # Terminal, editor, and file navigation tools.
+brew "atuin"
 brew "bat"
 brew "eza"
 brew "fd"
@@ -40,6 +41,7 @@ brew "yaml-language-server"
 
 # Kubernetes and GitOps tools.
 brew "argocd"
+brew "aws/tap/eks-node-viewer", trusted: true
 brew "clowdhaus/taps/eksup", trusted: true
 brew "dive"
 brew "eksctl"
@@ -77,6 +79,7 @@ brew "terraform-docs"
 # Security and repository checks.
 brew "actionlint"
 brew "age"
+brew "checkov"
 brew "gitleaks"
 brew "shellcheck"
 brew "shfmt"
@@ -84,6 +87,7 @@ brew "sops"
 brew "trivy"
 
 # Language runtimes and package managers.
+brew "mise"
 brew "python"
 brew "uv"
 
@@ -136,3 +140,6 @@ cask "terraform-linters/tap/tflint", trusted: true
 
 # Fonts.
 cask "font-jetbrains-mono"
+
+# kubectl plugins installed through krew.
+krew "rabbitmq"
