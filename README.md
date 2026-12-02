@@ -82,7 +82,7 @@ The script is safe to rerun. Run it as your normal user; it requests the sudo pa
 
 The script is written for a fresh macOS installation. It also runs on a Mac that is already set up, but it does not adapt to the existing configuration:
 
-- Existing dotfiles (`~/.zshrc`, `~/.gitconfig`, `~/.ssh/config`, and others) are moved to `*.backup.<timestamp>` and replaced with links to this repository. Settings that are only in the old files stop applying until you move them into the `*.local` files.
+- Existing dotfiles (`~/.zshrc`, `~/.config/git/config`, `~/.ssh/config`, and others) are moved to `*.backup.<timestamp>` and replaced with links to this repository. Settings that are only in the old files stop applying until you move them into the `*.local` files.
 - `macos/defaults.sh` overwrites the current macOS preferences.
 - `/etc/hosts` is replaced. Custom entries from the original file are not carried over; they stay only in `/etc/hosts.orig`.
 - `brew bundle` stops the setup if an application from `Brewfile` was already installed without Homebrew (for example, dragged into `/Applications`). Remove that copy or the Brewfile entry, then run the script again.
