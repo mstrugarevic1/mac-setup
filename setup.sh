@@ -197,6 +197,14 @@ else
 fi
 unset touch_id_line
 
+# Best-effort: a failed download or rejected list must never abort setup.
+printf '➡️ Hosts blocklist\n'
+if /bin/bash "$REPO_DIR/bin/update-hosts.sh"; then
+    printf '✅ Hosts blocklist\n'
+else
+    printf '⚠️  Could not update /etc/hosts; run update-hosts later.\n' >&2
+fi
+
 printf '➡️ macOS preferences\n'
 /bin/bash "$REPO_DIR/macos/defaults.sh"
 printf '✅ macOS preferences\n'

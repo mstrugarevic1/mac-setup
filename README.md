@@ -13,6 +13,7 @@ My personal macOS bootstrap script for setting up an Apple Silicon DevOps workst
 - Links the `bin/` utility scripts for DevOps work into `~/.local/bin`.
 - Applies macOS preferences.
 - Enables Touch ID authentication for `sudo` when supported.
+- Replaces `/etc/hosts` with the [StevenBlack hosts](https://github.com/StevenBlack/hosts) list to block ads, trackers, and malware domains system-wide. The list is installed only if every entry points to a loopback or null address. The original is saved once to `/etc/hosts.orig`. Run `update-hosts` to refresh the list.
 - Configures Chrome bookmarks and offers extensions on the next launch; they can be declined or removed in Chrome.
 - Downloads `ai-safe.sh` from a pinned commit and verifies its SHA-256 checksum.
 - Installs VSCodium extensions.
@@ -21,7 +22,17 @@ My personal macOS bootstrap script for setting up an Apple Silicon DevOps workst
 
 This project targets macOS 26 (Tahoe) on Apple Silicon. The Touch ID step is skipped automatically on older macOS versions that do not provide the required PAM template.
 
-The script is safe to rerun. Run it as your normal user; it requests the sudo password only while configuring Touch ID authentication.
+The script is safe to rerun. Run it as your normal user; it requests the sudo password only for Touch ID and `/etc/hosts`.
+
+### Fresh vs. existing Macs
+
+The script is written for a fresh macOS installation. It also runs on a Mac that is already set up, but it does not adapt to the existing configuration:
+
+- Existing dotfiles (`~/.zshrc`, `~/.gitconfig`, `~/.ssh/config`, and others) are moved to `*.backup.<timestamp>` and replaced with links to this repository. Settings that are only in the old files stop applying until you move them into the `*.local` files.
+- `macos/defaults.sh` overwrites the current macOS preferences.
+- `/etc/hosts` is replaced. Custom entries from the original file are not carried over; they stay only in `/etc/hosts.orig`.
+- `brew bundle` stops the setup if an application from `Brewfile` was already installed without Homebrew (for example, dragged into `/Applications`). Remove that copy or the Brewfile entry, then run the script again.
+- Chrome bookmarks are imported only if Chrome has never been started.
 
 ## Usage
 
