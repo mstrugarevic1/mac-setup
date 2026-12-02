@@ -3,6 +3,9 @@
 # Stop on errors, unset variables, and failed commands inside pipelines.
 set -euo pipefail
 
+# An open System Settings window can overwrite preferences written below.
+osascript -e 'tell application "System Settings" to quit' 2>/dev/null || true
+
 # macOS does not create this custom screenshot directory itself.
 screenshots_dir="$HOME/Pictures/Screenshots"
 mkdir -p "$screenshots_dir"
@@ -26,8 +29,9 @@ defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
 # Search the current Finder directory instead of the whole Mac by default.
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
-# Avoid Finder metadata files on shared network volumes.
+# Avoid Finder metadata files on shared network volumes and USB drives.
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
 # User home
 # Keep the normally hidden user Library folder visible in Finder.
@@ -35,7 +39,7 @@ chflags nohidden "$HOME/Library"
 
 # Activity Monitor
 # Show all processes instead of only the current user's processes.
-defaults write com.apple.ActivityMonitor ShowCategory -int 0
+defaults write com.apple.ActivityMonitor ShowCategory -int 100
 
 # Dock
 # Keep the Dock visible.

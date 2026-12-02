@@ -8,11 +8,11 @@ fi
 
 # Zsh's unique array flag prevents duplicate PATH entries.
 typeset -U path PATH
-if command -v brew >/dev/null 2>&1; then
+if [[ -n "$HOMEBREW_PREFIX" ]]; then
     # Homebrew does not link keg-only database clients into its main bin directory.
     for formula in mysql-client@8.0 libpq; do
-        formula_prefix="$(brew --prefix "$formula" 2>/dev/null)" || continue
-        path=("$formula_prefix/bin" $path)
+        # The opt/ link is stable across versions and avoids a slow `brew --prefix` call.
+        [[ -d "$HOMEBREW_PREFIX/opt/$formula/bin" ]] && path=("$HOMEBREW_PREFIX/opt/$formula/bin" $path)
     done
-    unset formula formula_prefix
+    unset formula
 fi

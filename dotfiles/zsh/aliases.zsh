@@ -1,5 +1,6 @@
 # Shell and macOS applications.
-alias sz='source ~/.zshrc'
+# Restart zsh in place; re-sourcing ~/.zshrc would run Oh My Zsh init twice.
+alias sz='exec zsh'
 alias finder='open .'
 alias textedit='open -a TextEdit'
 alias chrome='open -a "Google Chrome"'
@@ -25,6 +26,8 @@ alias gp='git pull --ff-only'
 
 # Short names for frequently used infrastructure CLIs.
 alias kubectl='kubecolor'
+# Zsh expands aliases before completing, so kubecolor needs kubectl's completion.
+(( $+functions[compdef] )) && compdef kubecolor=kubectl
 alias k='kubectl'
 alias kgp='kubectl get pods'
 alias kgs='kubectl get services'

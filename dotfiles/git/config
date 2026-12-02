@@ -10,9 +10,16 @@
 [pull]
     rebase = false
 
-# Apply the tracked global ignore patterns to every repository.
+# Git reads global ignore patterns from ~/.config/git/ignore by default.
+# Page diffs through delta (installed by Brewfile).
 [core]
-    excludesfile = ~/.gitignore_global
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
 
 # Load the untracked, machine-local Git identity created by setup.sh.
 [include]

@@ -5,6 +5,10 @@ brew "git"
 brew "git-delta"
 brew "lazygit"
 
+# Jira and Atlassian command-line clients.
+brew "atlassian/acli/acli", trusted: true
+brew "jira-cli"
+
 # Data, download, and inspection utilities.
 brew "jq"
 brew "watch"
@@ -12,6 +16,7 @@ brew "wget"
 brew "yq"
 
 # Terminal, editor, and file navigation tools.
+brew "atuin"
 brew "bat"
 brew "eza"
 brew "fd"
@@ -36,21 +41,27 @@ brew "yaml-language-server"
 
 # Kubernetes and GitOps tools.
 brew "argocd"
+brew "aws/tap/eks-node-viewer", trusted: true
+brew "clowdhaus/taps/eksup", trusted: true
 brew "dive"
 brew "eksctl"
-brew "fluxcd/tap/flux"
+brew "fluxcd/tap/flux", trusted: true
+brew "guessi/tap/eks-ami-finder", trusted: true
 brew "helm"
 brew "helmfile"
 brew "istioctl"
 brew "k9s"
 brew "kind"
 brew "krew"
+brew "ktop"
 brew "kubecolor"
 brew "kubeconform"
 brew "kubectl"
+# kubectx also installs kubectl-ctx and kubectl-ns, so `kubectl ctx` and `kubectl ns` work.
 brew "kubectx"
 brew "kubent"
 brew "kustomize"
+brew "pluto"
 brew "popeye"
 brew "stern"
 
@@ -68,6 +79,7 @@ brew "terraform-docs"
 # Security and repository checks.
 brew "actionlint"
 brew "age"
+brew "checkov"
 brew "gitleaks"
 brew "shellcheck"
 brew "shfmt"
@@ -75,6 +87,7 @@ brew "sops"
 brew "trivy"
 
 # Language runtimes and package managers.
+brew "mise"
 brew "python"
 brew "uv"
 
@@ -88,7 +101,7 @@ brew "redis"
 cask "codex"
 cask "dbeaver-community"
 cask "elasticvue"
-cask "kitty"
+cask "ghostty"
 cask "rancher"
 cask "vscodium"
 
@@ -127,3 +140,7 @@ cask "terraform-linters/tap/tflint", trusted: true
 
 # Fonts.
 cask "font-jetbrains-mono"
+cask "font-meslo-lg-nerd-font"
+
+# kubectl plugins installed through krew.
+krew "rabbitmq"

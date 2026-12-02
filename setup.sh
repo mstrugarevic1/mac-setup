@@ -38,6 +38,14 @@ link_file() {
     ln -s "$source" "$destination"
 }
 
+# Remove a link left by an older layout, but only when it points into this repository.
+remove_old_link() {
+    local destination=$1
+    if [[ -L "$destination" && "$(readlink "$destination")" == "$REPO_DIR"/* ]]; then
+        rm "$destination"
+    fi
+}
+
 # Machine-local files are created once and never overwritten.
 create_local_file() {
     local source=$1 destination=$2
@@ -107,20 +115,25 @@ unset oh_my_zsh_dir
 printf '✅ Oh My Zsh\n'
 
 printf '➡️ Dotfiles\n'
-link_file "$REPO_DIR/dotfiles/aliases.zsh" "$HOME/.aliases.zsh"
-link_file "$REPO_DIR/dotfiles/functions.zsh" "$HOME/.functions.zsh"
-link_file "$REPO_DIR/dotfiles/gitignore_global" "$HOME/.gitignore_global"
-link_file "$REPO_DIR/dotfiles/vimrc" "$HOME/.vimrc"
+# Earlier versions linked these into the home directory; their configs now live
+# under ~/.config or are loaded directly from the repository by zshrc.
+for old_link in .aliases.zsh .functions.zsh .gitignore_global .gitconfig .tmux.conf .config/kitty/kitty.conf; do
+    remove_old_link "$HOME/$old_link"
+done
+unset old_link
+
+link_file "$REPO_DIR/dotfiles/vim/vimrc" "$HOME/.vimrc"
 link_file "$REPO_DIR/dotfiles/vim/colors/workstation.vim" "$HOME/.vim/colors/workstation.vim"
 link_file "$REPO_DIR/dotfiles/helix/config.toml" "$HOME/.config/helix/config.toml"
-link_file "$REPO_DIR/dotfiles/tmux.conf" "$HOME/.tmux.conf"
-link_file "$REPO_DIR/dotfiles/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+link_file "$REPO_DIR/dotfiles/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
+link_file "$REPO_DIR/dotfiles/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+link_file "$REPO_DIR/dotfiles/git/ignore" "$HOME/.config/git/ignore"
 mkdir -p "$HOME/.ssh"
 chmod 700 "$HOME/.ssh"
-link_file "$REPO_DIR/dotfiles/ssh_config" "$HOME/.ssh/config"
+link_file "$REPO_DIR/dotfiles/ssh/config" "$HOME/.ssh/config"
 
 # Utility scripts are linked without the .sh suffix into ~/.local/bin, which
-# dotfiles/zshrc already puts on PATH.
+# dotfiles/zsh/zshrc already puts on PATH.
 for script in "$REPO_DIR"/bin/*.sh; do
     # Bash 3.2 leaves the pattern unexpanded when bin/ holds no scripts.
     [[ -e "$script" ]] || continue
@@ -133,7 +146,7 @@ create_local_file "$REPO_DIR/local/zshrc.local.example" "$HOME/.zshrc.local"
 create_local_file "$REPO_DIR/local/ssh_config.local.example" "$HOME/.ssh/config.local"
 create_local_file "$REPO_DIR/local/vimrc.local.example" "$HOME/.vimrc.local"
 create_local_file "$REPO_DIR/local/tmux.conf.local.example" "$HOME/.tmux.conf.local"
-create_local_file "$REPO_DIR/local/kitty.local.conf.example" "$HOME/.config/kitty/local.conf"
+create_local_file "$REPO_DIR/local/ghostty.local.example" "$HOME/.config/ghostty/local"
 printf '✅ Dotfiles\n'
 
 printf '➡️ Git\n'
@@ -163,11 +176,11 @@ if [[ ! -e "$HOME/.gitconfig.local" && ! -L "$HOME/.gitconfig.local" ]]; then
         exit 1
     fi
 fi
-link_file "$REPO_DIR/dotfiles/gitconfig" "$HOME/.gitconfig"
+link_file "$REPO_DIR/dotfiles/git/config" "$HOME/.config/git/config"
 printf '✅ Git\n'
 
-link_file "$REPO_DIR/dotfiles/zprofile" "$HOME/.zprofile"
-link_file "$REPO_DIR/dotfiles/zshrc" "$HOME/.zshrc"
+link_file "$REPO_DIR/dotfiles/zsh/zprofile" "$HOME/.zprofile"
+link_file "$REPO_DIR/dotfiles/zsh/zshrc" "$HOME/.zshrc"
 
 # Touch ID for sudo via the sudo_local drop-in (macOS Sonoma and newer).
 # Best-effort: a missing template or unexpected format must never abort setup,
@@ -210,6 +223,9 @@ printf '➡️ macOS preferences\n'
 printf '✅ macOS preferences\n'
 
 printf '➡️ Homebrew packages and applications\n'
+# krew entries in Brewfile need krew installed and its plugin index initialized.
+brew list krew >/dev/null 2>&1 || brew install krew
+kubectl-krew update
 brew bundle --no-upgrade --file "$REPO_DIR/Brewfile"
 printf '✅ Homebrew packages and applications\n'
 
