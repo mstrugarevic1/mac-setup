@@ -12,6 +12,8 @@ mkdir -p "$screenshots_dir"
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 # Keep scroll bars visible instead of showing them only while scrolling.
 defaults write NSGlobalDomain AppleShowScrollBars -string "Always"
+# Keep the menu bar on screen in full-screen applications.
+defaults write NSGlobalDomain AppleMenuBarVisibleInFullscreen -bool true
 
 # Finder
 # NSGlobalDomain applies this extension setting across macOS applications.
